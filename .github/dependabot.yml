@@ -4,6 +4,8 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    assignees:
+      - "chrisstraw"
     labels:
       - "dependencies"
       - "github-actions"
@@ -12,10 +14,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    ignore:
-      - dependency-name: "AWSSDK.S3"
-        versions: 
-          - 3.7.*      
+    assignees:
+      - "chrisstraw"
     labels:
       - "dependencies"
       - "nuget"
