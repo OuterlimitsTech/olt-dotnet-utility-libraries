@@ -19,9 +19,9 @@ namespace OLT.Utility.S3
             Metadata = getObjectResponse?.Metadata.Keys.ToDictionary(key => key, key => getObjectResponse.Metadata[key]);
             ContentLength = getObjectResponse?.ContentLength;
 
-            if (getObjectResponse?.LastModified != null)
+            if (getObjectResponse?.LastModified is DateTime lastModified)
             {
-                LastModified = new DateTime(getObjectResponse.LastModified.Ticks, DateTimeKind.Utc);
+                LastModified = DateTime.SpecifyKind(lastModified, DateTimeKind.Utc);
             }
 
             if (getObjectResponse?.Headers.ContentType != null && getObjectResponse?.ContentLength > 0)

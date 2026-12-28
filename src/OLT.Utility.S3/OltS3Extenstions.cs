@@ -175,7 +175,7 @@ namespace OLT.Utility.S3
 
                     listResponse = await s3Client.ListObjectsV2Async(request, cancellationToken);
 
-                    foreach (var obj in listResponse.S3Objects)
+                    foreach (var obj in listResponse.S3Objects ?? [])
                     {
                         try
                         {
@@ -193,7 +193,7 @@ namespace OLT.Utility.S3
                         }
                     }
 
-                    isTruncated = listResponse.IsTruncated;
+                    isTruncated = listResponse.IsTruncated == true;
                     request.ContinuationToken = listResponse.NextContinuationToken;
                 }
                 while (isTruncated);
@@ -254,7 +254,7 @@ namespace OLT.Utility.S3
                         }
                     }
 
-                    isTruncated = response.IsTruncated;
+                    isTruncated = response.IsTruncated == true;
                     request.ContinuationToken = response.NextContinuationToken;
                 }
                 while (isTruncated);
