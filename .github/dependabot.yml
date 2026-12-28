@@ -14,10 +14,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    ignore:
-      - dependency-name: "AWSSDK.S3"
-        versions: 
-          - 3.7.*      
     assignees:
       - "chrisstraw"
     labels:
